@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffbf3f" />
+    <title>Weer in Heeswijk-Dinther</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="stylesheet" href="styles.css?v=stable2" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="weather-stage">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Heeswijk-Dinther</p>
+            <h1>Weekweer</h1>
+          </div>
+          <button class="refresh-button" id="refreshButton" type="button" aria-label="Weer opnieuw laden">
+            <span>&#8635;</span>
+          </button>
+        </header>
+
+        <section class="today-panel" aria-live="polite">
+          <div>
+            <p class="panel-label">Vandaag</p>
+            <h2 id="todayTemp">--&deg;</h2>
+            <p id="todaySummary">We halen het weer op...</p>
+            <p class="data-source" id="dataSource">Live weerdata laden</p>
+          </div>
+          <div class="weather-orb" id="weatherOrb">☀</div>
+        </section>
+
+        <section class="chart-section" aria-labelledby="chartTitle">
+          <div class="section-heading">
+            <div>
+              <p class="panel-label">Aankomende week</p>
+              <h2 id="chartTitle">Minimum en maximum temperatuur</h2>
+            </div>
+            <div class="legend" aria-label="Legenda">
+              <span><i class="max-dot"></i> Max</span>
+              <span><i class="min-dot"></i> Min</span>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="temperatureChart" width="920" height="420" aria-label="Temperatuurgrafiek"></canvas>
+          </div>
+          <div class="forecast-grid" id="forecastGrid"></div>
+        </section>
+      </section>
+
+      <aside class="history-panel" aria-labelledby="historyTitle">
+        <div class="history-header">
+          <p class="eyebrow">Terugkijken</p>
+          <h2 id="historyTitle">Afgelopen jaar</h2>
+          <p>Kies een maand en bekijk hoe warm, koud of nat het was.</p>
+        </div>
+
+        <label class="month-picker">
+          <span>Maand</span>
+          <select id="historyMonth"></select>
+        </label>
+
+        <div class="history-stats" id="historyStats">
+          <article><span>Gem. max</span><strong>--&deg;</strong></article>
+          <article><span>Gem. min</span><strong>--&deg;</strong></article>
+          <article><span>Regen</span><strong>-- mm</strong></article>
+        </div>
+
+        <div class="mini-chart-wrap">
+          <canvas id="historyChart" width="420" height="220" aria-label="Historische temperatuurgrafiek"></canvas>
+        </div>
+
+        <div class="history-days" id="historyDays"></div>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js?v=stable2"></script>
+  </body>
+</html>

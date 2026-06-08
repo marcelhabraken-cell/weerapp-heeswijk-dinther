@@ -1,0 +1,24 @@
+{
+  "name": "Weer in Heeswijk-Dinther",
+  "short_name": "Heeswijk Weer",
+  "description": "Vrolijke weerapp voor Heeswijk-Dinther met weekverwachting en weerhistorie.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff5b8",
+  "theme_color": "#ffbf3f",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
